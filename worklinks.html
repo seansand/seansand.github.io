@@ -18,7 +18,120 @@
       background-color: #BBBBBB;
     }
 	
+    /* Edge button styling */
+    .edge-btn {
+        display: inline-block;
+        margin-left: 5px;
+        padding: 2px 6px;
+        background-color: #0078d4;
+        color: white;
+        text-decoration: none;
+        font-size: 8pt;
+        border-radius: 3px;
+        border: none;
+        cursor: pointer;
+        vertical-align: middle;
+    }
+    
+    .edge-btn:hover {
+        background-color: #106ebe;
+        text-decoration: none;
+        color: white;
+    }
+    
+    .internal-link {
+        position: relative;
+    }
+
+    /* Toggle button styling */
+    .edge-toggle-btn {
+        display: inline-block;
+        margin-left: 10px;
+        padding: 4px 10px;
+        background-color: #28a745;
+        color: white;
+        font-size: 9pt;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        font-weight: normal;
+    }
+
+    .edge-toggle-btn:hover {
+        background-color: #218838;
+    }
+
+    .edge-toggle-btn.off {
+        background-color: #dc3545;
+    }
+
+    .edge-toggle-btn.off:hover {
+        background-color: #c82333;
+    }
+
   </STYLE>
+
+<script>
+// Toggle Edge buttons on/off
+let edgeButtonsVisible = false;
+
+function addEdgeButtons() {
+    const isEdge = /Edge\/|Edg\//.test(navigator.userAgent);
+    if (isEdge) return; // Don't add if already in Edge
+
+    const internalLinks = document.querySelectorAll('a.internal-link');
+
+    internalLinks.forEach(link => {
+        // Skip if button already exists
+        if (link.nextSibling && link.nextSibling.classList && link.nextSibling.classList.contains('edge-btn')) {
+            return;
+        }
+
+        const edgeBtn = document.createElement('button');
+        edgeBtn.className = 'edge-btn';
+        edgeBtn.textContent = 'Edge';
+        edgeBtn.title = 'Open in Microsoft Edge';
+
+        edgeBtn.onclick = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            window.open('microsoft-edge:' + link.href, '_blank');
+        };
+
+        link.parentNode.insertBefore(edgeBtn, link.nextSibling);
+    });
+}
+
+function removeEdgeButtons() {
+    const edgeButtons = document.querySelectorAll('.edge-btn');
+    edgeButtons.forEach(btn => btn.remove());
+}
+
+function toggleEdgeButtons() {
+    const toggleBtn = document.getElementById('edge-toggle');
+
+    if (edgeButtonsVisible) {
+        removeEdgeButtons();
+        edgeButtonsVisible = false;
+        toggleBtn.textContent = 'Show Edge Buttons';
+        toggleBtn.classList.add('off');
+    } else {
+        addEdgeButtons();
+        edgeButtonsVisible = true;
+        toggleBtn.textContent = 'Hide Edge Buttons';
+        toggleBtn.classList.remove('off');
+    }
+}
+
+// Hide toggle button if already in Edge
+document.addEventListener('DOMContentLoaded', function() {
+    const isEdge = /Edge\/|Edg\//.test(navigator.userAgent);
+    if (isEdge) {
+        const toggleBtn = document.getElementById('edge-toggle');
+        if (toggleBtn) toggleBtn.style.display = 'none';
+    }
+});
+</script>
 
 </HEAD>
 <BODY TEXT="#000000" 
@@ -34,15 +147,22 @@ BGPROPERTIES="Fixed">
 <a href="https://tagpacker.com/user/sean.sandquist">
 <img align=absmiddle border=0 width=40 height=40 src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKoAAACqCAMAAAAKqCSwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAJnUExURVLA5EO640a64zGz4DW04Tm14S224R2w3yOx4CWx4DCz4GbE5mHC5S2y4HnJ6HvK6HbJ6HLJ6HTK6HHJ6HvN6HzN6D+54jCz4Tq34jy44kG54kO54nfJ6HDH5yyy4C6z4Di14TK04Te14WXD5jS04Ta04VW/5DW14VS/5E+85Ey743TJ6EK54nDJ6GfF50G44kC34mTE5lrB5Ty24XrL6E+95Em742nG50S540C44l/E5lXA5D+34T224VC+5HDI50a742zH51vB5Ty34lnA5VG95Dq14TO04XLH50295D224ke742jD5jG04S+z4H3K6EK54za14T644nrJ6Du24jKz4WzG5zC04VK95F/D5iuy4Du24WLC5je04UK6433L6D234lO/5FW/5UO542PE5mjF53vL6E2843fK6HnK6FC95Dy24lS/5VbA5Va/5WXE5mfF5n7M6DKz4Ei640e642zI50W5402740q64zGz4UK44mvH52HD5j+34lzC5lK/5G7G53XJ6Dq24WzI6HjK6ES64lXA5UO44lC/5Eq85D634la/5Ei743PJ52rG527I51fA5TS14W/H50++5E695C+04TO24Uq740C54lK+5De24VG+5GLC5Tq34XHI6HDG5z244jS34i6y4Cax4Ey84zq24lG841PA5WHE5kS54m3I50y85HHI53zM6GLD5l/C5le+5H3M6HjL6G3H5zm24VfB5XnM6Em641nB5U2+5EC6423G52vF5imz4E285HrK6FzB5U685DK04EW54l7C5WvF513B5Uu642PD5nnL6GjG53zL6AAAAFxs7+gAAADNdFJOU///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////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"></A> &nbsp; &nbsp;
 </TD><TD>
-<STRONG><A HREF="https://dataandanalytics.int.thomsonreuters.com/ai-platform/ai-experiences">Open Arena</A></STRONG> (O&T - Prod. Eng)<BR> 
-<STRONG><A HREF="https://gemini.google.com/?authuser=seansand@gmail.com">Gemini</A></STRONG> 
-</TD></TR></TABLE>
+<A HREF="http://outlook.office.com/mail/" class="internal-link">Outlook</A><BR>
+<A HREF="https://m365.cloud.microsoft/chat">Copilot (Shared)</A> &nbsp; &nbsp; <BR>
+
+
+
+</TD>
+<TD><STRONG><A HREF="https://dataandanalytics.int.thomsonreuters.com/ai-platform/ai-experiences">Open Arena</A></STRONG><BR>(O&amp;T - Prod. Eng)<BR> 
+</TD>
+</TR></TABLE>
 
 </B></NOBR></FONT></TD>
 
 
 <TD COLSPAN=2 ALIGN=CENTER WIDTH=50%><FONT SIZE=+1><div id="colorize">
 <B>Work Dashboard</B>
+<button id="edge-toggle" class="edge-toggle-btn off" onclick="toggleEdgeButtons()">Show Edge Buttons</button>
 </div></FONT>
 </TD>
 <TD ALIGN=RIGHT WIDTH=33%><FONT SIZE=+1><A HREF="links.html"><B>Other Links</B></A></FONT></TD>
@@ -99,15 +219,15 @@ ALERT.CLIENT.ALERTROOM.WLN.DEMO<BR>
    <BR><STRONG>
    AMS ticket (put AMS as the owner):
    <A HREF="http://azurenpt.int.thomson.com:8080/tfs/Cobalt_Collection/Legal%20LTIO/_workItems/index#_a=new&witd=Issue&id=1">CNO ticket</A> &bull; 
-   <A HREF="https://thehub.thomsonreuters.com/docs/DOC-2087292">CNO ticket Hub</A><BR>
+   <s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-2087292">CNO ticket Hub</A></s><BR>
    
    <!--<FONT SIZE=+1><A HREF="https://thehub.thomsonreuters.com/groups/ltio-cm-operations">DES TICKET</A> &bull;-->
-   <FONT SIZE=+0><A HREF="https://trten.sharepoint.com/:u:/r/sites/TheHubBackup/Shared%20Documents/General/ltio-cm-operations/docs/DOC-1563117%20-%20How%20to%20submit%20a%20CM%20DES%20(Development%20Environment%20Support)%20ticket%20_%20The%20Hub.html?csf=1&web=1&e=daLXCo">DES ticket process</A> >> <A HREF="https://dev.azure.com/TR-Legal-Cobalt/Cobalt%20TFS%20Central/_workitems/create/Development%20Environment%20Support">Create DES ticket</A>
+   <FONT SIZE=+0><A HREF="https://trten.sharepoint.com/:u:/r/sites/TheHubBackup/Shared%20Documents/General/ltio-cm-operations/docs/DOC-1563117%20-%20How%20to%20submit%20a%20CM%20DES%20(Development%20Environment%20Support)%20ticket%20_%20The%20Hub.html?csf=1&web=1&e=daLXCo" class="internal-link">DES ticket process</A> >> <A HREF="https://dev.azure.com/TR-Legal-Cobalt/Cobalt%20TFS%20Central/_workitems/create/Development%20Environment%20Support">Create DES ticket</A>
 
    <BR>
    <A HREF="http://ent.jira.int.thomsonreuters.com/secure/Dashboard.jspa">JIRA TICKET</A>
    <BR>
-   <A HREF="https://thehub.thomsonreuters.com/groups/ltio-cm-operations">LTIO-CM-OPERATIONS</A></FONT>
+   <s><A HREF="https://thehub.thomsonreuters.com/groups/ltio-cm-operations">LTIO-CM-OPERATIONS</A></s></FONT>
    <BR>
    
    </STRONG>
@@ -116,11 +236,12 @@ ALERT.CLIENT.ALERTROOM.WLN.DEMO<BR>
    cloud-tool --region us-east-1 login<BR>
    <!-- <A HREF="file:///i:/projectx/tunnel-for-db-connection.html">tunnel to db/es info</A> 
  &bull; <A HREF="file:///c:/i/projectx/tunnel-for-logs.html">tunnel to logs</A> &bull; 
-   <A HREF="https://thehub.thomsonreuters.com/docs/DOC-2638822">tunnel to DB stage</A>
+   <s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-2638822">tunnel to DB stage</A></s>
    <BR> -->
 
    </FONT>
 
+<!-- CARI Dashboard moved to its own page
 <BR>
 
 <B>CARI Dashboard</B>
@@ -155,17 +276,18 @@ ALERT.CLIENT.ALERTROOM.WLN.DEMO<BR>
       const cell = document.createElement('td');
       const svcPath = service.includes('cari') ? service : `skill/${service}`;
       const swaggerUrl = baseUrl.replace('{svc}', service) + `/${svcPath}/swagger-ui/index.html`;
+	  const infoUrl = baseUrl.replace('{svc}', service) + `/${svcPath}/actuator/info`;
       const healthUrl = baseUrl.replace('{svc}', service) + `/${svcPath}/actuator/health/liveness`;
 
-      cell.innerHTML = `<B><a href="${swaggerUrl}" target="_blank">${serviceMap[service.split('-')[0]]}</a></B> 
-                        <BR>&nbsp;(<a href="${healthUrl}" target="_blank">up?</a>)&nbsp;`;
+      cell.innerHTML = `<CENTER><B><a href="${swaggerUrl}" target="_blank">${serviceMap[service.split('-')[0]]}</a></B></CENTER> 
+                        <a href="${healthUrl}" target="_blank">(L)</a> &bull; <a href="${infoUrl}" target="_blank">(I)</a>`;
       row.appendChild(cell);
     });
 
     tableBody.appendChild(row);
   });
 </script>
-
+-->
 
 <BR>
 <STRONG>Content Console</STRONG><BR>
@@ -182,7 +304,7 @@ ALERT.CLIENT.ALERTROOM.WLN.DEMO<BR>
 <FONT SIZE=+1>
 <A HREF="https://opslinks.thomsonreuters.com/src/OpsLinks.html">OpsLinks</A>
 <A HREF="http://legalsharedopslinks.int.thomsonreuters.com/OpsLinks.html">(OG)</A> &bull;
-<A HREF="https://trten.sharepoint.com.mcas.ms/sites/cobaltsupport/Links%20Wiki/Home.aspx">Support Links</A><BR>
+<A HREF="https://trten.sharepoint.com.mcas.ms/sites/cobaltsupport/Links%20Wiki/Home.aspx" class="internal-link">Support Links</A><BR>
 <A HREF="https://iga.int.thomsonreuters.com/accessRequest/accessRequest.jsf">SailPoint (access requests)</A><BR>
 <A HREF="https://thomsonreuters.service-now.com/incident.do?sys_id=-1">Create generic ServiceNow incident</A>
 (service-now, SNOW)
@@ -235,13 +357,13 @@ Cobalt:
 <A HREF = "http://www.appreciatehub.com/thomsonreuters">Appreciate</A> &bull;
 <A HREF="https://thomsonreuters.conciergelive.com/start">Concierge</A><BR><BR>
 <A HREF="https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage">OneDrive Online</A> &bull;
-<A HREF="https://trten.sharepoint.com.mcas.ms/sites/CobaltCommunityCoordinators/SitePages/Cobalt%20GitHub%20Community%20Guidelines.aspx">Cobalt GitHub</A> &bull; 
+<A HREF="https://trten.sharepoint.com.mcas.ms/sites/CobaltCommunityCoordinators/SitePages/Cobalt%20GitHub%20Community%20Guidelines.aspx" class="internal-link">Cobalt GitHub</A> &bull; 
 <A HREF="https://preci.thomsonreuters.com/">https://preci.thomsonreuters.com/</A>
 
 <BR><BR>
 <!--
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-2668567">NEW MYEXPENSES</A> &bull;
-<A HREF="https://thehub.thomsonreuters.com/groups/my-expenses">MyExpenses</a><BR><BR>
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-2668567">NEW MYEXPENSES</A></s> &bull;
+<s><A HREF="https://thehub.thomsonreuters.com/groups/my-expenses">MyExpenses</a></s><BR><BR>
 -->
    <TABLE BORDER=1 CELLPADDING=2 BGCOLOR="#CC9999"><TR><TD>
    &nbsp;<B>DataDog: &nbsp; </B>
@@ -283,7 +405,7 @@ Select <I>Westlaw</i> product
 
 <A HREF="https://dev.azure.com/TR-Legal-Cobalt/Cobalt%20TFS%20Central/_workitems/recentlyupdated/">Create CMDB Work Item<BR>(CMDB Legal Change Request)</A>
 <BR>
-<A HREF="https://trten.sharepoint.com.mcas.ms/:w:/r/sites/intr-ltio-cm-operations-and-support/_layouts/15/doc2.aspx?sourcedoc=%7B51C91765-5A59-461C-814D-970DFB16A438%7D&file=CMDB%20Legal%20Change%20Request%20Instructions.docx&action=default&mobileredirect=true&DefaultItemOpen=1&CID=977B2A31-CAD6-46D3-8E52-A22277E5BBAD&wdLOR=c143DA2BA-6377-4348-8652-A327402D5D19"><I>Instructions</I></A>
+<A HREF="https://trten.sharepoint.com.mcas.ms/:w:/r/sites/intr-ltio-cm-operations-and-support/_layouts/15/doc2.aspx?sourcedoc=%7B51C91765-5A59-461C-814D-970DFB16A438%7D&file=CMDB%20Legal%20Change%20Request%20Instructions.docx&action=default&mobileredirect=true&DefaultItemOpen=1&CID=977B2A31-CAD6-46D3-8E52-A22277E5BBAD&wdLOR=c143DA2BA-6377-4348-8652-A327402D5D19" class="internal-link"><I>Instructions</I></A>
 <BR><BR>
 <TABLE BORDER=0><TR><TD>
 <TABLE BORDER=1 CELLSPACING=3 CELLPADDING=3><TR><TD BGCOLOR=LightBlue><STRONG><FONT SIZE=+1>&nbsp;
@@ -307,7 +429,7 @@ Select <I>Westlaw</i> product
 <HR>
 <STRONG>FedRamp</STRONG>
 <UL>
-<LI><A HREF="https://trten.sharepoint.com/sites/CobaltCommunityCoordinators/SitePages/Cobalt-FedRAMP.aspx?CID=dcbad7b7-600d-efcc-0ef6-58e5ee94165a&xsdata=MDV8MDJ8fDA3MzQ0MjZjNmM2MjRiZGRhOTljMDhkZDhiZGNkYTlmfDYyY2NiODY0NmExYTRiNWQ4ZTFjMzk3ZGVjMWE4MjU4fDB8MHw2Mzg4MjA1MDI4MzM0NDExODB8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKV0lqb2lNQzR3TGpBd01EQWlMQ0pRSWpvaVYybHVNeklpTENKQlRpSTZJazkwYUdWeUlpd2lWMVFpT2pFeGZRPT18MXxMMk5vWVhSekx6RTVPbTFsWlhScGJtZGZXbFJOTWsxcVVteE5lbWQwV2xSbmQwNTVNREJOVjAxNFRGUnJORTFxVFhST1ZHUnRUbGRTYVUxdFRUQk9ha0pxUUhSb2NtVmhaQzUyTWk5dFpYTnpZV2RsY3k4eE56UTJORFV6TkRneE5qQTF8NzY2ZjI1YjA4NGQ4NGRmMGE5OWMwOGRkOGJkY2RhOWZ8MzgwNDZlYjRiNWJmNGUwMWFlMGU2NDlkYTA4ZWMyMDY%3D&sdata=MmZpSlZvaVZBaVYvMTVwd25vbUI5a1o0SThzc2FmYk5ITmY3SkJnZEs5VT0%3D&ovuser=62ccb864-6a1a-4b5d-8e1c-397dec1a8258%2Csean.sandquist%40thomsonreuters.com&OR=Teams-HL&CT=1746453490088&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNTA0MDMxOTExMyIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D">Cobalt FebRAMP sharepoint</A>
+<LI><A HREF="https://trten.sharepoint.com/sites/CobaltCommunityCoordinators/SitePages/Cobalt-FedRAMP.aspx?CID=dcbad7b7-600d-efcc-0ef6-58e5ee94165a&xsdata=MDV8MDJ8fDA3MzQ0MjZjNmM2MjRiZGRhOTljMDhkZDhiZGNkYTlmfDYyY2NiODY0NmExYTRiNWQ4ZTFjMzk3ZGVjMWE4MjU4fDB8MHw2Mzg4MjA1MDI4MzM0NDExODB8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKV0lqb2lNQzR3TGpBd01EQWlMQ0pRSWpvaVYybHVNeklpTENKQlRpSTZJazkwYUdWeUlpd2lWMVFpT2pFeGZRPT18MXxMMk5vWVhSekx6RTVPbTFsWlhScGJtZGZXbFJOTWsxcVVteE5lbWQwV2xSbmQwNTVNREJOVjAxNFRGUnJORTFxVFhST1ZHUnRUbGRTYVUxdFRUQk9ha0pxUUhSb2NtVmhaQzUyTWk5dFpYTnpZV2RsY3k4eE56UTJORFV6TkRneE5qQTF8NzY2ZjI1YjA4NGQ4NGRmMGE5OWMwOGRkOGJkY2RhOWZ8MzgwNDZlYjRiNWJmNGUwMWFlMGU2NDlkYTA4ZWMyMDY%3D&sdata=MmZpSlZvaVZBaVYvMTVwd25vbUI5a1o0SThzc2FmYk5ITmY3SkJnZEs5VT0%3D&ovuser=62ccb864-6a1a-4b5d-8e1c-397dec1a8258%2Csean.sandquist%40thomsonreuters.com&OR=Teams-HL&CT=1746453490088&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNTA0MDMxOTExMyIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D" class="internal-link">Cobalt FebRAMP sharepoint</A>
 </UL>
 
 <BR>
@@ -317,7 +439,7 @@ Select <I>Westlaw</i> product
 
 <LI><A HREF="https://nam02.safelinks.protection.outlook.com/?url=https%3A%2F%2Flucid.app%2Flucidchart%2F22dbf856-17b4-4af9-91fd-f66ec1c84eae%2Fedit%3FinvitationId%3Dinv_b713b579-f840-4b7e-a257-44bb190fe861%26page%3DkRPneRa1wUoF&data=05%7C02%7Csean.sandquist%40thomsonreuters.com%7C98a7b04eebf742aee9f708dc703c8f66%7C62ccb8646a1a4b5d8e1c397dec1a8258%7C0%7C0%7C638508652611325451%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C0%7C%7C%7C&sdata=RspsxHIeDF%2Ba%2FfC3jLyLbtUEftb75v5bAVfdZ7ccLW0%3D&reserved=0">Fermi 2.0 Lucid</A>
 
-<LI><A HREF="https://trten.sharepoint.com/:x:/r/sites/AALP/_layouts/15/Doc.aspx?sourcedoc=%7B80424044-2D73-4509-A7E3-842F72A619E5%7D&file=Fermi%202.0%202024%20Estimates.xlsx&action=default&mobileredirect=true">Fermi 2.0 Estimate sheet</A>
+<LI><A HREF="https://trten.sharepoint.com/:x:/r/sites/AALP/_layouts/15/Doc.aspx?sourcedoc=%7B80424044-2D73-4509-A7E3-842F72A619E5%7D&file=Fermi%202.0%202024%20Estimates.xlsx&action=default&mobileredirect=true" class="internal-link">Fermi 2.0 Estimate sheet</A>
 
 
 
@@ -333,13 +455,23 @@ Select <I>Westlaw</i> product
 
 <!-- WESTLAW TODAY -->
 <FONT SIZE=-1>
-<TABLE HEIGHT=50 CELLPADDING=3 BGCOLOR=White BORDER=0><TR><TD>
+<TABLE HEIGHT=50 CELLPADDING=3 BORDER=0><TR><TD>
 <CENTER>
 <BR>
 </CENTER>
-</TD><TD WIDTH=120 ALIGN=CENTER>
-<FONT SIZE="+0"><strong>&nbsp; <A HREF="wnlinks.html">WESTLAW<BR><FONT COLOR=orange>Links</FONT></B></A></strong></FONT>
-</TD></TR></TABLE>
+</TD><TD WIDTH=120 ALIGN=CENTER BGCOLOR=White>
+<FONT SIZE="+0"><strong> <A HREF="wnlinks.html">WESTLAW<BR><FONT COLOR=orange>Links</FONT></B></A></strong></FONT>
+</TD>
+<TD>
+<TD>
+<CENTER>
+<BR>
+</CENTER>
+</TD><TD WIDTH=120 ALIGN=CENTER BGCOLOR="#BBBBBB">
+<FONT SIZE="+0"><strong> <A HREF="cari.html">CARI<BR>Dashboard</B></A></strong></FONT>
+</TD>
+
+</TR></TABLE>
 
 <BR><B>
 <!--
@@ -349,7 +481,7 @@ Select <I>Westlaw</i> product
 <B>
 <!--<A HREF="https://sso.thomsonreuters.com/idp/startSSO.ping?PartnerSpId=urn%3Aamazon%3Awebservices&vsid=AWSQuickSight_Prod">QuickSight</A> &bull;--> 
 
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-3036511">Hub info</A> 
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-3036511">Hub info</A></s> 
 &bull;
 <A HREF="https://trten-my.sharepoint.com/personal/rebecca_ditsch_thomsonreuters_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Frebecca%5Fditsch%5Fthomsonreuters%5Fcom%2FDocuments%2FRecordings%2FProduct%20Insight%20and%20Legal%20News%20%26%20Cobalt%2D20210211%5F100235%2DMeeting%20Recording%2Emp4&parent=%2Fpersonal%2Frebecca%5Fditsch%5Fthomsonreuters%5Fcom%2FDocuments%2FRecordings&originalPath=aHR0cHM6Ly90cnRlbi1teS5zaGFyZXBvaW50LmNvbS86djovZy9wZXJzb25hbC9yZWJlY2NhX2RpdHNjaF90aG9tc29ucmV1dGVyc19jb20vRVdPS1YtYWM3dHBJbVJUSURXdkFGeElCanM3enE4RUlCMkpPNkN4VEptWGxDdz9ydGltZT1VTTcyTG12UDJFZw">Video</A>
 </B>
@@ -363,18 +495,18 @@ Select <I>Westlaw</i> product
 </B><A HREF="http://seansand.appspot.com/dx/retro">Retro board</A><BR>
 
 <BR>
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-2940249?sr=stream">WestlawToday brief</A> &bull;
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-2940262">Onboarding</A> &bull;
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-2940249?sr=stream">WestlawToday brief</A></s> &bull;
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-2940262">Onboarding</A></s> &bull;
 <A HREF="http://techoverflow.int.westgroup.com/">Tech Overflow</A><BR>
 <A HREF="http://azurenpt.int.thomson.com:8888/Reports/browse/Cobalt%20Collection/Team%20Projects">Azure NPT Team Projects</A> &bull;
 <A HREF="https://www.lucidchart.com/documents#docs?folder_id=206304759&browser=icon">WestlawToday Lucidchart</A><BR>
 <BR>
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-2942738"><B>Kevin's setup doc</B></A><BR>
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-2946076"><B>Kevin's training doc</B></A><BR>
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-2942951"><B>Kevin's knowledge sharing doc</B></A><BR><!-- &bull;
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-2942738"><B>Kevin's setup doc</B></A></s><BR>
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-2946076"><B>Kevin's training doc</B></A></s><BR>
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-2942951"><B>Kevin's knowledge sharing doc</B></A></s><BR><!-- &bull;
 <A HREF="http://techwiki.int.thomsonreuters.com/wiki/index.php/Java_developer_startup_instructions_(WestlawNext)">Search</A> &bull; 
 <A HREF="https://thehub.thomsonreuters.com/docs/DOC-674555">Alerts</A><BR>-->
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-2951184"><B>Kevin's Configuration doc</B></A><BR>
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-2951184"><B>Kevin's Configuration doc</B></A></s><BR>
 <BR>
 
 <TABLE BORDER=0 CELLSPACING=2>
@@ -418,26 +550,27 @@ Select <I>Westlaw</i> product
 <A HREF="https://github.com/tr/cari-skill_know-your-judge">know-your-judge</A><BR>
 <A HREF="https://github.com/tr/cari-skill_spring-cross-cutting">spring-cross-cutting</A><BR>
 <A HREF="https://github.com/tr/cari_cobalt-apis">cobalt-apis</A><BR>
+<A HREF="https://github.com/tr/cari-shared_api-router">shared_api-router</A><BR>
 <A HREF="https://github.com/tr/cari-skill_litigation-drafting">litigation-drafting</A><BR>
 <A HREF="https://github.com/tr/cari_java-shared-lib/tree/main/http-client">http-client</A>
 </TD>
 </TR></TABLE><HR>
 
 <!--<A HREF="https://thehub.thomsonreuters.com/docs/DOC-1580887">Alert doc digest</A><BR>-->
-<A HREF="https://trten.sharepoint.com/:u:/r/sites/TheHubBackup/Shared%20Documents/General/alerts/docs/DOC-1580887%20-%20Alerts%20Documentation%20Digest%20_%20The%20Hub.html?csf=1&web=1&e=hIJnqy">NEW Alert doc digest</A> &bull;
-<A HREF="https://trten.sharepoint.com/:w:/r/sites/TheHubBackup/Shared%20Documents/General/legal-alerts-engine-development-team/artifacts/712415-Manipulate%20IAC%20in%20Alert%20Support%20Center.docx?d=w330e71fab4ff4fb3bd6ce26da83cfe27&csf=1&web=1&e=XomT2a">IACs</A> &bull;
-<A HREF="https://trten.sharepoint.com/sites/TheHubBackup/Shared%20Documents/Forms/AllItems.aspx?q=643758&id=%2Fsites%2FTheHubBackup%2FShared%20Documents%2FGeneral%2Flegal%2Dalerts%2Dengine%2Ddevelopment%2Dteam%2Fdocs%2FDOC%2D643758%20%2D%20HOW%20TO%5F%20Override%20routing%20data%20to%20local%20from%20Engine%20%5F%20The%20Hub%2Ehtml&parent=%2Fsites%2FTheHubBackup%2FShared%20Documents&parentview=7">Routing J.</A> &bull;
-<A HREF="https://trten.sharepoint.com/:u:/r/sites/TheHubBackup/Shared%20Documents/General/alerts/docs/DOC-2375444%20-%20HOW%20TO_%20Route%20Alerts%20to%20Local%20Website%20_%20Document%20_%20The%20Hub.html?csf=1&web=1&e=RO3cWg">W/D</A><BR>
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-1634021">Alert code review request template</A><BR>
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-2954141">LegalNewsComposite Create Alert payload</A><BR>
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-2947608">Sean's Search/Alert Engine Debugging</A><BR>
+<A HREF="https://trten.sharepoint.com/:u:/r/sites/TheHubBackup/Shared%20Documents/General/alerts/docs/DOC-1580887%20-%20Alerts%20Documentation%20Digest%20_%20The%20Hub.html?csf=1&web=1&e=hIJnqy" class="internal-link">NEW Alert doc digest</A> &bull;
+<A HREF="https://trten.sharepoint.com/:w:/r/sites/TheHubBackup/Shared%20Documents/General/legal-alerts-engine-development-team/artifacts/712415-Manipulate%20IAC%20in%20Alert%20Support%20Center.docx?d=w330e71fab4ff4fb3bd6ce26da83cfe27&csf=1&web=1&e=XomT2a" class="internal-link">IACs</A> &bull;
+<A HREF="https://trten.sharepoint.com/sites/TheHubBackup/Shared%20Documents/Forms/AllItems.aspx?q=643758&id=%2Fsites%2FTheHubBackup%2FShared%20Documents%2FGeneral%2Flegal%2Dalerts%2Dengine%2Ddevelopment%2Dteam%2Fdocs%2FDOC%2D643758%20%2D%20HOW%20TO%5F%20Override%20routing%20data%20to%20local%20from%20Engine%20%5F%20The%20Hub%2Ehtml&parent=%2Fsites%2FTheHubBackup%2FShared%20Documents&parentview=7" class="internal-link">Routing J.</A> &bull;
+<A HREF="https://trten.sharepoint.com/:u:/r/sites/TheHubBackup/Shared%20Documents/General/alerts/docs/DOC-2375444%20-%20HOW%20TO_%20Route%20Alerts%20to%20Local%20Website%20_%20Document%20_%20The%20Hub.html?csf=1&web=1&e=RO3cWg" class="internal-link">W/D</A><BR>
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-1634021">Alert code review request template</A></s><BR>
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-2954141">LegalNewsComposite Create Alert payload</A></s><BR>
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-2947608">Sean's Search/Alert Engine Debugging</A></s><BR>
 
 <BR>
 <TABLE BORDER=1><TR>
 <TD><FONT SIZE=-1><A HREF="https://localhost:8443/v2/Platform/js/Alerts/Result/Center.js">Test localhost https</A></FONT><BR></TD>
 </TR></TABLE><BR>
-<A HREF="https://teams.microsoft.com/l/file/B9D49B08-9859-4A62-964D-6C2791CC020C?tenantId=62ccb864-6a1a-4b5d-8e1c-397dec1a8258&fileType=pptx&objectUrl=https%3A%2F%2Ftrten.sharepoint.com%2Fsites%2FLaw360Response%2FShared%20Documents%2FGeneral%2FProject%20Management%2FProject%20Corona%202020%20Kickoff_Revised.pptx&baseUrl=https%3A%2F%2Ftrten.sharepoint.com%2Fsites%2FLaw360Response&serviceName=teams&threadId=19:490184432ff84ad485c1cdbaca3df157@thread.skype&groupId=b9d81d0d-2d0b-4e56-ae61-c00813e9ac60">Kickoff slide deck</A><BR>
-<A HREF="https://teams.microsoft.com/l/file/5458005D-41C3-411E-BE7B-D41CCB7EFA31?tenantId=62ccb864-6a1a-4b5d-8e1c-397dec1a8258&fileType=xlsx&objectUrl=https%3A%2F%2Ftrten.sharepoint.com%2Fsites%2FLaw360Response%2FShared%20Documents%2FGeneral%2FProject%20Management%2FProject%20Team.xlsx&baseUrl=https%3A%2F%2Ftrten.sharepoint.com%2Fsites%2FLaw360Response&serviceName=teams&threadId=19:490184432ff84ad485c1cdbaca3df157@thread.skype&groupId=b9d81d0d-2d0b-4e56-ae61-c00813e9ac60">Team roster</A><BR>
+<A HREF="https://teams.microsoft.com/l/file/B9D49B08-9859-4A62-964D-6C2791CC020C?tenantId=62ccb864-6a1a-4b5d-8e1c-397dec1a8258&fileType=pptx&objectUrl=https%3A%2F%2Ftrten.sharepoint.com%2Fsites%2FLaw360Response%2FShared%20Documents%2FGeneral%2FProject%20Management%2FProject%20Corona%202020%20Kickoff_Revised.pptx&baseUrl=https%3A%2F%2Ftrten.sharepoint.com%2Fsites%2FLaw360Response&serviceName=teams&threadId=19:490184432ff84ad485c1cdbaca3df157@thread.skype&groupId=b9d81d0d-2d0b-4e56-ae61-c00813e9ac60" class="internal-link">Kickoff slide deck</A><BR>
+<A HREF="https://teams.microsoft.com/l/file/5458005D-41C3-411E-BE7B-D41CCB7EFA31?tenantId=62ccb864-6a1a-4b5d-8e1c-397dec1a8258&fileType=xlsx&objectUrl=https%3A%2F%2Ftrten.sharepoint.com%2Fsites%2FLaw360Response%2FShared%20Documents%2FGeneral%2FProject%20Management%2FProject%20Team.xlsx&baseUrl=https%3A%2F%2Ftrten.sharepoint.com%2Fsites%2FLaw360Response&serviceName=teams&threadId=19:490184432ff84ad485c1cdbaca3df157@thread.skype&groupId=b9d81d0d-2d0b-4e56-ae61-c00813e9ac60" class="internal-link">Team roster</A><BR>
 <A HREF="https://tasks.office.com/TRTEN.onmicrosoft.com/en-US/Home/Planner/">Planner</A><BR>
 <A HREF="file:///O:/Corona/Project%20Corona%202020%20Kickoff_Revised.pdf">Architecture Placemat</A><BR>
 <BR>
@@ -460,31 +593,31 @@ Cobalt Product Backlog &mdash;to&mdash;> Legal Product Backlog<BR>
 <TD VALIGN=TOP WIDTH=25%>
 <TABLE><TR><TD>
 <TABLE><TR><TD>&nbsp; &nbsp; &nbsp; &nbsp; 
-<A HREF="https://trten.sharepoint.com/sites/intr-minneapolis-st-paul/Shared%20Documents/Forms/AllItems.aspx?csf=1&web=1&e=IyoEIu&CID=ee0661a9%2D56c0%2D4e67%2D8913%2Df11bd754d19b&FolderCTID=0x0120007B9C758F5BE91F47A41E108628288B99&id=%2Fsites%2Fintr%2Dminneapolis%2Dst%2Dpaul%2FShared%20Documents%2FMSP%20Lunch%20Menus">Lunch menu</A> &bull;
-<A HREF="https://delivery.zipthruordering.com/CMP/?storeid=TRAMECRO&">Order</A>
+<A HREF="https://trten.sharepoint.com/sites/intr-minneapolis-st-paul/Shared%20Documents/Forms/AllItems.aspx?csf=1&web=1&e=IyoEIu&CID=ee0661a9%2D56c0%2D4e67%2D8913%2Df11bd754d19b&FolderCTID=0x0120007B9C758F5BE91F47A41E108628288B99&id=%2Fsites%2Fintr%2Dminneapolis%2Dst%2Dpaul%2FShared%20Documents%2FMSP%20Lunch%20Menus" class="internal-link">Lunch menu</A> &bull;
+<A HREF="https://delivery.zipthruordering.com/CMP/?storeid=TRAMECRO& " class="internal-link">Order</A>
 
 </TD></TR>
 <TR><TD>&nbsp; &nbsp; &nbsp; &nbsp; 
-<A HREF="https://trten.sharepoint.com/sites/CobaltJavaCommunity">Cobalt Java Community</A></TD></TR><TR><TD>
+<A HREF="https://trten.sharepoint.com/sites/CobaltJavaCommunity" class="internal-link">Cobalt Java Community</A></TD></TR><TR><TD>
 &nbsp; &nbsp; &nbsp; &nbsp; <A HREF="https://trten-my.sharepoint.com/:b:/r/personal/sean_sandquist_thomsonreuters_com/Documents/important/Hub%20pages/Eclipse%20tricks%20DOC-2948864-corona-eclipse-tips-and-tricks.pdf?csf=1&web=1&e=pErJcX">Eclipse Tricks</A>
 </TD></TR></TABLE>
 </TD></TR></TABLE>
 
 <UL>
-<LI><A HREF="https://trten.sharepoint.com/sites/CobaltCommunityCoordinators/SitePages/Cobalt-Platform-Java-Module-Standard-Setup.aspx">NEWEST Java setup</A>
+<LI><A HREF="https://trten.sharepoint.com/sites/CobaltCommunityCoordinators/SitePages/Cobalt-Platform-Java-Module-Standard-Setup.aspx" class="internal-link">NEWEST Java setup</A>
 <!--<LI><A HREF="https://trten.sharepoint.com/sites/intr-legal-cobalt-platform/SitePages/Cobalt-Platform-Java-Module-Standard-Setup.aspx?xsdata=MDV8MDF8fGExYTdjMjY3YWIzMzQ1ZmRkNDEwMDhkYTFlMTJiZWQ3fDYyY2NiODY0NmExYTRiNWQ4ZTFjMzk3ZGVjMWE4MjU4fDB8MHw2Mzc4NTUzNjMwODY0MDY2NzJ8R29vZHxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKV0lqb2lNQzR3TGpBd01EQWlMQ0pRSWpvaVYybHVNeklpTENKQlRpSTZJazkwYUdWeUlpd2lWMVFpT2pFeGZRPT18MXxNVGs2WXprM1pURmhOR1l0TkdNeE1TMDBORGczTFdKaU5URXROV0prT0RRMk5ESmlNRFprWDJZd1ltTmtNR0l3TFRKalpUUXROREUzWlMxaVl6VXpMVEUzTkRGa1ptWXhaalU1TUVCMWJuRXVaMkpzTG5Od1lXTmxjdz09fHw%3D&sdata=ZkpWemwxbXlzZW9oQ2d1MVFZbFFKZ0JFR2pRTCtEaDQ1Uzh4bUFiZFFBND0%3D&ovuser=62ccb864-6a1a-4b5d-8e1c-397dec1a8258%2Csean.sandquist%40thomsonreuters.com">Java setup new</A>-->
-<LI><A HREF="https://trten.sharepoint.com.mcas.ms/sites/intr-github-community-of-practice/SitePages/Use-Personal-Access-Tokens-with-GitHub.aspx">Setting up Personal Access Token with Github</A>
+<LI><A HREF="https://trten.sharepoint.com.mcas.ms/sites/intr-github-community-of-practice/SitePages/Use-Personal-Access-Tokens-with-GitHub.aspx" class="internal-link">Setting up Personal Access Token with Github</A>
 <LI><A HREF="https://techtoc.thomsonreuters.com/non-functional/security/supply-chain-security/source-code-signing/">Source Code Signing</A> (Windows Certmgr.msc)
-<LI><A HREF="https://trten.sharepoint.com/:w:/r/sites/LegalCobaltPlatformSearchCommunity/_layouts/15/Doc.aspx?sourcedoc=%7BEAF1ADB6-7A0D-4FAD-92C9-97888DE08D17%7D&file=Developer%20Guide%20for%20Search%20Development.docx&action=default&mobileredirect=true&CID=4AC4FAA8-1F16-4014-A321-78783219F01C&wdLOR=c2677104D-3022-40BA-B5F7-F22DC2AB2D22">2023 Search setup</A>
-<LI><A HREF="https://trten.sharepoint.com.mcas.ms/:w:/r/sites/LegalCobaltRelatedInformationTech/_layouts/15/Doc.aspx?sourcedoc=%7B7C70BD79-3221-4165-855E-0628260E44E4%7D&file=Related_Info.docx&action=default&mobileredirect=true">2025 RI setup</A>
-<LI><A HREF="https://thehub.thomsonreuters.com/docs/DOC-1107512">HistoryPlatform/Listener setup</A>
-<LI><A HREF="https://thehub.thomsonreuters.com/docs/DOC-953918">RO setup</A> &bull;
+<LI><A HREF="https://trten.sharepoint.com/:w:/r/sites/LegalCobaltPlatformSearchCommunity/_layouts/15/Doc.aspx?sourcedoc=%7BEAF1ADB6-7A0D-4FAD-92C9-97888DE08D17%7D&file=Developer%20Guide%20for%20Search%20Development.docx&action=default&mobileredirect=true&CID=4AC4FAA8-1F16-4014-A321-78783219F01C&wdLOR=c2677104D-3022-40BA-B5F7-F22DC2AB2D22" class="internal-link">2023 Search setup</A>
+<LI><A HREF="https://trten.sharepoint.com.mcas.ms/:w:/r/sites/LegalCobaltRelatedInformationTech/_layouts/15/Doc.aspx?sourcedoc=%7B7C70BD79-3221-4165-855E-0628260E44E4%7D&file=Related_Info.docx&action=default&mobileredirect=true" class="internal-link">2025 RI setup</A>
+<LI><s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-1107512">HistoryPlatform/Listener setup</A></s>
+<LI><s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-953918">RO setup</A></s> &bull;
     <STRIKE><A HREF="http://techwiki.int.thomsonreuters.com/wiki/index.php/Java_developer_startup_instructions_(WestlawNext)">Search setup</A></STRIKE>
-<LI><A HREF="https://thehub.thomsonreuters.com/docs/DOC-799334">.NET setup</A> &bull;
-    <A HREF="https://thehub.thomsonreuters.com/docs/DOC-941489">Report setup</A> &bull;
+<LI><s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-799334">.NET setup</A></s> &bull;
+    <s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-941489">Report setup</A></s> &bull;
     <A HREF="http://techwiki.int.thomsonreuters.com/wiki/index.php/WestlawNext_Website_Setup">Website setup</A>
 <LI><A HREF="https://github.com/tr/cobalt_static-content/blob/main/docs/CONTRIBUTING.md">Static Content Contrib. Guide</A>    
-<LI><A HREF="https://trten.sharepoint.com/sites/CobaltCommunityCoordinators/SitePages/Update-UrlBuilder.aspx?xsdata=MDV8MDJ8fGUwY2VjODAwYWE4ODQwNWMzNThjMDhkZTEzMDQ3MDcyfDYyY2NiODY0NmExYTRiNWQ4ZTFjMzk3ZGVjMWE4MjU4fDB8MHw2Mzg5NjkxMDY5MjA1MTkwNTJ8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKRFFTSTZJbFJsWVcxelgwRlVVRk5sY25acFkyVmZVMUJQVEU5R0lpd2lWaUk2SWpBdU1DNHdNREF3SWl3aVVDSTZJbGRwYmpNeUlpd2lRVTRpT2lKUGRHaGxjaUlzSWxkVUlqb3hNWDA9fDF8TDJOb1lYUnpMekU1T21NNU4yVXhZVFJtTFRSak1URXRORFE0TnkxaVlqVXhMVFZpWkRnME5qUXlZakEyWkY5bFlqRTRZbVF5WkMwMk1qVTNMVFJqWXpNdE9XWTNNeTB3WmpObFl6WTBZMlUwWm1aQWRXNXhMbWRpYkM1emNHRmpaWE12YldWemMyRm5aWE12TVRjMk1UTXhNemc1TVRZME5RPT18NGNjNDFiZjU5NDU3NDM2Mzk4OWUwOGRlMTMwNDcwNzF8YjVhYTE2MWYzMzcyNGY1ZjhhMTZkNDQzYTM2ODAzMDg%3D&sdata=ajkyZHg5R3MrZzQyUnJjb1QwWnlsdFlUY3lHbCtPMnZtbkdsemtQYjErMD0%3D&ovuser=62ccb864-6a1a-4b5d-8e1c-397dec1a8258%2Csean.sandquist%40thomsonreuters.com&OR=Teams-HL&CT=1761313912531&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNTEwMDIxMzgxMSIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D">UrlBuilder doc (new)</A>
+<LI><A HREF="https://trten.sharepoint.com/sites/CobaltCommunityCoordinators/SitePages/Update-UrlBuilder.aspx?xsdata=MDV8MDJ8fGUwY2VjODAwYWE4ODQwNWMzNThjMDhkZTEzMDQ3MDcyfDYyY2NiODY0NmExYTRiNWQ4ZTFjMzk3ZGVjMWE4MjU4fDB8MHw2Mzg5NjkxMDY5MjA1MTkwNTJ8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKRFFTSTZJbFJsWVcxelgwRlVVRk5sY25acFkyVmZVMUJQVEU5R0lpd2lWaUk2SWpBdU1DNHdNREF3SWl3aVVDSTZJbGRwYmpNeUlpd2lRVTRpT2lKUGRHaGxjaUlzSWxkVUlqb3hNWDA9fDF8TDJOb1lYUnpMekU1T21NNU4yVXhZVFJtTFRSak1URXRORFE0TnkxaVlqVXhMVFZpWkRnME5qUXlZakEyWkY5bFlqRTRZbVF5WkMwMk1qVTNMVFJqWXpNdE9XWTNNeTB3WmpObFl6WTBZMlUwWm1aQWRXNXhMbWRpYkM1emNHRmpaWE12YldWemMyRm5aWE12TVRjMk1UTXhNemc1TVRZME5RPT18NGNjNDFiZjU5NDU3NDM2Mzk4OWUwOGRlMTMwNDcwNzF8YjVhYTE2MWYzMzcyNGY1ZjhhMTZkNDQzYTM2ODAzMDg%3D&sdata=ajkyZHg5R3MrZzQyUnJjb1QwWnlsdFlUY3lHbCtPMnZtbkdsemtQYjErMD0%3D&ovuser=62ccb864-6a1a-4b5d-8e1c-397dec1a8258%2Csean.sandquist%40thomsonreuters.com&OR=Teams-HL&CT=1761313912531&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNTEwMDIxMzgxMSIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D" class="internal-link">UrlBuilder doc (new)</A>
 <LI><A HREF="http://localhost:300/Report/V1/StatusCheck">Bad Report SC</A> &bull;
     <A HREF="http://10.38.xx.yyy-300.ip.int.next.demo.westlaw.com/Report/V1/StatusCheck">IP-dependent Report SC</A>
 
@@ -494,7 +627,7 @@ Cobalt Product Backlog &mdash;to&mdash;> Legal Product Backlog<BR>
 <LI><A HREF="http://localhost:8180/HistoryListener/v1/statuscheck">HistoryListener SC</A>
 
 
-<LI><A HREF="http://foldering.int.next.demo.westlaw.com/Foldering/API/indexByFeature.html">Foldering API</A> &bull; <A HREF="https://trten.sharepoint.com/:u:/r/sites/TheHubBackup/Shared%20Documents/General/cobalt-platform/docs/DOC-3005271%20-%20Cobalt%20API%20Documentation%20_%20The%20Hub.html?csf=1&web=1&e=1RKg38">Cobalt API</A>
+<LI><A HREF="http://foldering.int.next.demo.westlaw.com/Foldering/API/indexByFeature.html">Foldering API</A> &bull; <A HREF="https://trten.sharepoint.com/:u:/r/sites/TheHubBackup/Shared%20Documents/General/cobalt-platform/docs/DOC-3005271%20-%20Cobalt%20API%20Documentation%20_%20The%20Hub.html?csf=1&web=1&e=1RKg38" class="internal-link">Cobalt API</A>
 <LI><A HREF="https://search.int.next.qed.westlaw.com/Search/restdoc/indexByFeature.html">Search API</A>
 <LI><A HREF="https://trten.sharepoint.com.mcas.ms/sites/ModuleRegression/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FModuleRegression%2FShared%20Documents%2FGeneral%2FSuites%2FDataOrchestration%2FData%20Orchestration%20API%20%2D%20TechWiki%2Epdf&parent=%2Fsites%2FModuleRegression%2FShared%20Documents%2FGeneral%2FSuites%2FDataOrchestration">Data Orchestration API</A> (OLD)
 <LI><A HREF="https://dataorchestration-int-next-ci-westlaw-com.30962.aws-int.thomsonreuters.com/DataOrchestration/test-pages/apis.html">DO API Test page</A>
@@ -507,12 +640,18 @@ WestlawNext-CI-CB900006
 <LI><A HREF="https://urldefense.com/v3/__https://quicksight.aws.amazon.com/sn/start?directory_alias=tr-legal-nonprod__;!!GFN0sa3rsbfR8OLyAw!Zm5R1v8tgq7SNjoZAu-rlRdsVJsr0GxKgA11Yx8Xma9Pr3RW7JuInrQadpd_IHCJ3r5IQQIKDdSuY_qCSC3WPXM9is2ieNn7$">QuickSight</A> (use incognito, must use <B>this</B> URL,
 )
 <BR><BR>
-<LI><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_boards/board/t/Westlaw%20US%20-%20Dahl/Stories">All Dahl stories</A>
-<LI><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_backlogs/backlog/Westlaw%20US%20-%20Stephan/Features?showParents=true">All Stephan stories</A>
-<LI><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_workitems/assignedtome/">Legal Cobalt Backlog&mdash;Sean's OPEN</A>
-<LI><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_queries/query/60800a8a-6e69-43ea-9fb1-bb501c7df40f/">
-Know Your Judge Epic</A>
-<LI><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_backlogs/backlog/Litigation%20Drafting/Features">Lit. Drafting Features</A>
+<LI><s><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_boards/board/t/Westlaw%20US%20-%20Dahl/Stories">All Dahl stories</A></s>
+<LI><s><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_backlogs/backlog/Westlaw%20US%20-%20Stephan/Features?showParents=true">All Stephan stories</A></s>
+
+<LI><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_boards/board/t/Westlaw%20US%20-%20Sam/Stories" class="internal-link">All Sam stories</A>
+
+<LI><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_sprints/backlog/Westlaw%20US%20-%20Sam/Legal%20Cobalt%20Backlog/" class="internal-link">Sam stories (by iter)</A>
+
+<LI><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_workitems/assignedtome/" class="internal-link">Legal Cobalt Backlog&mdash;Sean's OPEN</A>
+<LI><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_sprints/backlog/Westlaw%20US%20-%20Sam/Legal%20Cobalt%20Backlog/2026/Q1/2026_S04_Feb11-Feb24?workitem=2282131" class="internal-link">Interrogate Documents Feature</A>
+<LI><s><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_queries/query/60800a8a-6e69-43ea-9fb1-bb501c7df40f/">
+Know Your Judge Epic</A></s>
+<LI><s><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_backlogs/backlog/Litigation%20Drafting/Features">Lit. Drafting Features</A></s>
 <LI><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_sprints/taskboard/WLUS/Legal%20Cobalt%20Backlog">WLUS</A>
 <LI><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_sprints/taskboard/WLUS%20AAR/Legal%20Cobalt%20Backlog">WLUS AAR</A>
 <LI><A HREF="https://dev.azure.com/TR-Legal-Cobalt/Legal%20Cobalt%20Backlog/_sprints/taskboard/WLUS%20ResearchSkills/Legal%20Cobalt%20Backlog">WLUS ResearchSkills</A>
@@ -538,11 +677,12 @@ Know Your Judge Epic</A>
 <LI>10.38.1.XX:8180
 <LI>CB900006:COBALT.FOLDERING.HISTORY.DEV60
 <LI><A HREF="https://legaltechtools.int.thomsonreuters.com/CobaltMetaTool/#/iac?force=true">IAC Lookup</A> &bull;
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-3023134">IACs &amp; FACs</A><BR>
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-3023134">IACs &amp; FACs</A></s><BR>
 <BR>
 
 <LI><A HREF="https://trten.sharepoint.com/sites/CobaltCommunityCoordinators/SitePages/Module-Contact-Responsibilities---In-General.aspx?csf=1&web=1&e=qgVecV&cid=ebc11e33-073b-44e6-bf69-770531cbb242&xsdata=MDV8MDF8fDNjODlkNGJkMDQxMjRhNDRkYTA0MDhkYWZmYjRhOWE4fDYyY2NiODY0NmExYTRiNWQ4ZTFjMzk3ZGVjMWE4MjU4fDB8MHw2MzgxMDM0NDg2MzE5NTgwMjB8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKV0lqb2lNQzR3TGpBd01EQWlMQ0pRSWpvaVYybHVNeklpTENKQlRpSTZJazkwYUdWeUlpd2lWMVFpT2pFeGZRPT18MXxNVFkzTkRjME9EQTJNVGcyTnpzeE5qYzBOelE0TURZeE9EWTNPekU1T21NNU4yVXhZVFJtTFRSak1URXRORFE0TnkxaVlqVXhMVFZpWkRnME5qUXlZakEyWkY5a1lURXpZakpsWVMwMk1qVXdMVFJqTmpRdFlqUmxOUzA0WkdGa1ptRXlZVEEyWWpGQWRXNXhMbWRpYkM1emNHRmpaWE09fDVhZmFhYjA3YmVjMTRiMTdkYTA0MDhkYWZmYjRhOWE4fGViZmY1NzFjMDU4YTQzMmJiODMyZDFhOTYyMGE3MDBj&sdata=RWlMSGYvdW9FN0FwakppakVsci9QYlJnUlE1bk94R1U0RXhac1Zza2Vodz0%3D&ovuser=62ccb864-6a1a-4b5d-8e1c-397dec1a8258%2Csean.sandquist%40thomsonreuters.com&OR=Teams-HL&CT=1674748069291&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiIyNy8yMzAxMTEwNTYwMCIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D">Cobalt Module Support</A> &bull; <A HREF="https://tr-contentandresearch-prod.datadoghq.com/apm/home">DataDog Home</A>
-<LI><A HREF="https://tr-contentandresearch-prod.datadoghq.com/dashboard/n29-zfk-5tf/foldering-module-contact-dashboard?refresh_mode=sliding&from_ts=1696963215209&to_ts=1697049615209&live=true">Foldering Dashboard</A> (tr-contentandresearch-prod)
+<LI><STRIKE><A HREF="https://tr-contentandresearch-prod.datadoghq.com/dashboard/n29-zfk-5tf/foldering-module-contact-dashboard?refresh_mode=sliding&from_ts=1696963215209&to_ts=1697049615209&live=true">Foldering Dashboard</A> (tr-contentandresearch-prod)</STRIKE>
+<LI><A HREF="https://tr-fed-contentandresearch-prod.ddog-gov.com/dashboard/kf5-p52-n9q/foldering-module-contact-dashboard?fromUser=false&refresh_mode=sliding&from_ts=1776791495183&to_ts=1776795095183&live=true">Foldering Dashboard</A> (tr-fed-contentandresearch-prod)
 <LI><A HREF="https://trten.sharepoint.com.mcas.ms/sites/LegalCobaltPlatformResearchOrganizerCommunity">Foldering Community</A>
 
 <LI><A HREF="             https://trten.sharepoint.com.mcas.ms/:x:/r/sites/LegalCobaltPlatformResearchOrganizerCommunity/_layouts/15/Doc.aspx?sourcedoc=%7BFAC22964-2571-4C9D-8CAE-D23076CA2973%7D&file=Foldering%20Schema%20Reservations.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1">Foldering Schema reserv.</A> (CF_DEV70)
@@ -599,12 +739,13 @@ Know Your Judge Epic</A>
 
    <td width = 60>
    <TABLE cellpadding=5 width=300 BORDER=1><tr><td>
-     <A HREF="https://thehub.thomsonreuters.com/welcome">THE HUB</A><BR>
+     <s><A HREF="https://thehub.thomsonreuters.com/welcome">THE HUB</A></s><BR>
      <A HREF="https://trten.sharepoint.com/sites/TheHubBackup/Shared%20Documents/Forms/AllItems.aspx">THE HUB BACKUP</A> &bull; 
      <A HREF="https://outlook.office365.com/people/group/trten.onmicrosoft.com/thehubbackup">BACKUP P2</A><BR>
      <A HREF="https://trten.sharepoint.com.mcas.ms/sites/TheHubBackup/Shared%20Documents/Forms/AllItems.aspx?q=1773900&id=%2Fsites%2FTheHubBackup%2FShared%20Documents%2FGeneral%2Fcore%2Dfoldering%2Dmodule%2Fdocs%2FDOC%2D1773900%20%2D%20Research%20Organizer%20Module%20Contact%20Rotation%20%5F%20The%20Hub%2Ehtml&parent=%2Fsites%2FTheHubBackup%2FShared%20Documents&parentview=7">Foldering rotation</A><BR>
-     <A HREF="https://trten.sharepoint.com/">ATRIUM</A> &bull; 
-	 <A HREF="https://trten.sharepoint.com/sites/intr-benefits-us">YBR (benefits)</A><BR>
+     <A HREF="https://trten.sharepoint.com/" class="internal-link">ATRIUM</A> &bull; 
+	 <A HREF="https://trten.sharepoint.com/sites/intr-benefits-us" class="internal-link">YBR (benefits)</A><BR>
+	 Benefits Guide -> Medical and Prescription Benefits<BR>
      <A HREF="https://julius.thomsonreuters.com/">Julius Search</A><BR>
      <A HREF="http://grok.int.thomsonreuters.com">Grok</A><BR>
      <A HREF="https://legaltechtools.int.thomsonreuters.com/CobaltMetaTool/#/home">METATOOL (PROD)</A><BR>
@@ -669,7 +810,7 @@ MS Teams<UL>
 </UL>
 
 <BR>
-<A HREF="https://teams.microsoft.com/l/file/329E2118-F93D-490B-9BC0-A1D502DFE5D2?tenantId=62ccb864-6a1a-4b5d-8e1c-397dec1a8258&fileType=docx&objectUrl=https%3A%2F%2Ftrten.sharepoint.com%2Fsites%2FPR-CLEAR%2FShared%20Documents%2FTools%2C%20Easel%2C%20Alloy%2C%20others%2FJIRA%2FWorkflows%2FJira%20Roundabout%20Workflow%202.0%20User%20Guide.docx&baseUrl=https%3A%2F%2Ftrten.sharepoint.com%2Fsites%2FPR-CLEAR&serviceName=teams&threadId=19:12e96e5f1bd441c3bb8447faecf0ee6f@thread.skype&groupId=7a852175-adae-4d03-a4eb-c75c1d1a99ba">Jira workflows user guide</A><BR>
+<A HREF="https://teams.microsoft.com/l/file/329E2118-F93D-490B-9BC0-A1D502DFE5D2?tenantId=62ccb864-6a1a-4b5d-8e1c-397dec1a8258&fileType=docx&objectUrl=https%3A%2F%2Ftrten.sharepoint.com%2Fsites%2FPR-CLEAR%2FShared%20Documents%2FTools%2C%20Easel%2C%20Alloy%2C%20others%2FJIRA%2FWorkflows%2FJira%20Roundabout%20Workflow%202.0%20User%20Guide.docx&baseUrl=https%3A%2F%2Ftrten.sharepoint.com%2Fsites%2FPR-CLEAR&serviceName=teams&threadId=19:12e96e5f1bd441c3bb8447faecf0ee6f@thread.skype&groupId=7a852175-adae-4d03-a4eb-c75c1d1a99ba" class="internal-link">Jira workflows user guide</A><BR>
 
 <BR>
 CLEAR Releases<UL>
@@ -861,6 +1002,7 @@ Research Outline Builder (Sharepoint Home)</A></LI>
 <LI><A HREF="https://trten.sharepoint.com/:w:/r/sites/AthensNPDUX/Shared%20Documents/Best%20Headnote/App/AWS%20Cloud%20-%20Transition%20Support/ATHENS%20BEST%20HEADNOTES%20CLOUD%20AWS%20QUICK%20LINKS.docx?d=w48ae5c7c4b404ae39443f0d48b366aa4&csf=1&web=1&e=BM1azq">Cloud AWS quick links</A></UL>
 <LI><A HREF="https://pam.int.thomsonreuters.com/passwordvault">Cyberark Vault</A><BR><BR>
 <LI><A HREF="https://trten.sharepoint.com/sites/novus/SitePages/Home.aspx?xsdata=MDV8MDF8fGIyZTc3NzVkMGE5NDQ4ZmZlNDczMDhkYTc0YjRmZGM2fDYyY2NiODY0NmExYTRiNWQ4ZTFjMzk3ZGVjMWE4MjU4fDB8MHw2Mzc5NTA2MTc5MjY5NTIwNTF8R29vZHxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKV0lqb2lNQzR3TGpBd01EQWlMQ0pRSWpvaVYybHVNeklpTENKQlRpSTZJazkwYUdWeUlpd2lWMVFpT2pFeGZRPT18MXxNVGs2WXprM1pURmhOR1l0TkdNeE1TMDBORGczTFdKaU5URXROV0prT0RRMk5ESmlNRFprWDJObE9UTmhaamt5TFdGa05USXROR0ZqTXkwNU1EUTFMVEJqWW1JME4yUTVZelJrWlVCMWJuRXVaMkpzTG5Od1lXTmxjdz09fHw%3D&sdata=cElCeFFob3ZMTUFUbDZmTHRTbkFJV1VUdDdBUHJWT0J1TlJoRlRUOTBwVT0%3D&ovuser=62ccb864-6a1a-4b5d-8e1c-397dec1a8258%2Csean.sandquist%40thomsonreuters.com&OR=Teams-HL&CT=1659465093961&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiIyNy8yMjA3MDMwMDgxNCIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D">Novus reference</A>
+<LI><A HREF="https://novus-knowledge-dev-use1.4152.aws-int.thomsonreuters.com/ui/">Novus AI assistant</A>
 </LI>
   
 </FONT>
@@ -956,7 +1098,7 @@ UI <A HREF="https://tools-main-infra.tr-legal-nonprod.aws-int.thomsonreuters.com
 <A HREF="http://pxspinnaker-978993985.us-east-1.elb.amazonaws.com:9000/"><small>ci-east Spinnaker</small></A>-->
 <!--<A HREF="https://spinnaker-main-infra.tr-legal-nonprod.aws-int.thomsonreuters.com/#/infrastructure"><STRONG>CI-East Spinnaker</STRONG><BR>-->
 <A HREF="https://tools-main-infra.tr-legal-nonprod.aws-int.thomsonreuters.com/spinnaker/index.html#/infrastructure"><STRONG>CI-East Spinnaker</STRONG><BR>
-<A HREF="https://thehub.thomsonreuters.com/docs/DOC-1801978"><STRONG>Spring Boot Admin</STRONG></A><BR>
+<s><A HREF="https://thehub.thomsonreuters.com/docs/DOC-1801978"><STRONG>Spring Boot Admin</STRONG></A></s><BR>
 </FONT>
    <BR><B><A HREF="https://tr1.jfrog.io/tr1/webapp/#/home">jFrog</a></B> (use cloud/PingId icon to sign in - EAD\0038026)
    <BR><B><A HREF="https://bams-aws.refinitiv.com/artifactory">BAMS (Refinitiv)</a></B> &bull; <A HREF="https://git-scm.com/">https://git-scm.com/</A><BR>
