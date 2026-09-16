@@ -658,8 +658,9 @@ long millis = date.getTime();
 // base time 5 is 1693850000000 currentTimeMillis() (2023-09-04, Monday of week 1)
 // base time 6 is 1725471637299 currentTimeMillis() (2024-09-02, Monday of week 1)
 // base time 7 is 1756755600000 currentTimeMillis() (2025-09-01, Monday of week 1)
+// base time 8 is 1788739200000 currentTimeMillis() (2026-09-07, Monday of week 1)
 
-let millsSinceBase = d.getTime() - 1756755600000;
+let millsSinceBase = d.getTime() - 1788739200000;
 const millsInWeek = 604800000;
 let currWeek = Math.ceil(millsSinceBase / millsInWeek);
 document.getElementById("spreadel").setAttribute("href", "http://seansand.appspot.com/spreads?" + currWeek);
