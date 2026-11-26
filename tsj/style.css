@@ -57,3 +57,7 @@ body {
     width: 170px;
     height: 100px;
 }
+
+.slbCloseBtn {
+    display: none;
+}

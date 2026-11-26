@@ -76,8 +76,7 @@ function revertToInit(event) {
 }
 
 function closeButtonHack() {
-    var closeButton = $('.slbCloseBtn').get(0);
-    closeButton.innerHTML = '';
+    $('.slbCloseBtn').empty();
     return;
 }
 
